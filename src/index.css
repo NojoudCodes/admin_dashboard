@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+
+@theme {
+  /* الألوان الأساسية — الشريط الجانبي والهوية */
+  --color-indigo-night: #1e1b4b;
+  --color-deep-indigo: #312e81;
+  --color-royal-violet: #4c1d95;
+  /* ألوان التفاعل — الأزرار والروابط */
+  --color-vivid-amethyst: #7c3aed;
+  --color-ember-violet: #5b21b6;
+  --color-dawn-purple: #a855f7;
+  --color-lilac-mist: #c4b5fd;
+  --color-lilac-light: rgba(167, 139, 250, 0.12);
+}
+
+:root {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
