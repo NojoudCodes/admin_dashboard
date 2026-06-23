@@ -2,7 +2,7 @@ import StatCard from '../components/StatCard';
 import Button from '../components/Button';
 
 
-import { LogOut, User } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import Logo from '../layout/Logo';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -106,19 +106,6 @@ function Login() {
                 type="submit"
                 text='الدخول'
                 icon={ <LogOut size={15} /> }
-              />
-              <div className="flex items-center my-6">
-                <hr className="grow border-t border-gray-300" />
-                <span className="px-4 text-gray-500 text-sm font-medium bg-white">
-                  أو
-                </span>
-                <hr className="grow border-t border-gray-300" />
-              </div>
-              <Button
-                type="button"
-                text='الدخول كضيف'
-                onClick = {() => navigate('/guest')}
-                icon={ <User size={15} /> }
               />
             </div>
           </form>
