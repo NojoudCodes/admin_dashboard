@@ -1,16 +1,55 @@
-# React + Vite
+# 🛡️ Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A secure admin dashboard built with **React**, **JavaScript**, **React Router**, and **Tailwind CSS** — featuring role-based authentication and protected routing to ensure only authorized admins can access the panel.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Tech Stack
 
-## React Compiler
+| Technology | Purpose |
+|---|---|
+| React | UI component library |
+| JavaScript (ES6+) | Core language |
+| React Router v6 | Client-side routing & navigation |
+| Tailwind CSS | Utility-first styling |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🔐 Authentication & Authorization
+- Login page with admin role verification
+- Users who are not admins are blocked from accessing the dashboard
+- Unauthorized users are redirected back to the login page automatically
+
+### 🔒 Route Protection
+- **Protected Routes** — all dashboard routes are wrapped in a `ProtectedRoute` component
+- **Manual URL manipulation is blocked** — typing `/dashboard` directly in the browser will not bypass the auth check; the user is immediately redirected to `/login` if they are not authenticated as an admin
+- Session/auth state is persisted (e.g. via `localStorage` or `sessionStorage`) to survive page refreshes
+
+---
+
+## 🚦 Getting Started
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/admin-dashboard.git
+cd admin-dashboard
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+---
+
+
+## 📄 License
+
+MIT © 2026
