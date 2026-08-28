@@ -1,10 +1,14 @@
 import { Navigate, Outlet } from "react-router-dom"
+import { useAuth } from "./context/AuthContext"
 
 const ProtectedRoute = () => {
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === 'true'
-  const userRole = localStorage.getItem("userRole")
-
-  return (isLoggedIn && userRole === "admin") ? <Outlet /> : <Navigate to="/login" replace />
+  const { isLoggedIn, user } = useAuth()
+  
+  if(!isLoggedIn || user?.role !== "admin") {
+    return <Navigate to="/login" replace />
+  }
+  
+  return <Outlet /> 
 }
 
 

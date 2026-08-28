@@ -4,27 +4,30 @@ import Button from '../components/Button';
 
 import { LogOut } from 'lucide-react';
 import Logo from '../layout/Logo';
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ADMIN_CREDENTIALS } from '../mockData';
+import { useForm } from 'react-hook-form';
+import { useAuth } from '../context/AuthContext';
 
 function Login() {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
+  const { register, handleSubmit, setError, formState: {errors} } = useForm()
   const navigate = useNavigate()
+  const { login } = useAuth()
 
-  const handelLogin = (e) => {
-    e.preventDefault();
-    if(email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
-      localStorage.setItem("isLoggedIn", "true")
-      localStorage.setItem("userRole", ADMIN_CREDENTIALS.role)
-      localStorage.setItem("userName", ADMIN_CREDENTIALS.name)
+  const handelLogin = (data) => {
+    if(data.email === ADMIN_CREDENTIALS.email && data.password === ADMIN_CREDENTIALS.password) {
+      login({
+        name: ADMIN_CREDENTIALS.name,
+        role: ADMIN_CREDENTIALS.role
+      })
 
       navigate('/dashboard')
-    } else {
-      setError("البريد الإلكتروني أو كلمة المرور غير صحيحة!");
+      return;
     }
+    setError("root", {
+      type: "manual",
+      message: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    });
   }
 
   return(
@@ -77,30 +80,60 @@ function Login() {
               أدخل بياناتك للوصول إلى لوحة التحكم
             </p>
           </div>
-          <form onSubmit={handelLogin} className="lg:w-10/12 mt-8">
-            <div className="flex flex-col gap-2 mb-2">
-              <label htmlFor="email">
-                البريد الالكتروني
-              </label>
-              <input id="email" type="email" onChange={e => setEmail(e.target.value)} required
-                placeholder="admin@company.com" className="
-                border border-gray-300 hover:border-lilac-mist rounded-lg p-2
-              " />
+          <form onSubmit={handleSubmit(handelLogin)} className="lg:w-10/12 mt-8">
+            <div>
+              <div className="flex flex-col gap-2 mb-2">
+                <label htmlFor="email">
+                  البريد الالكتروني
+                </label>
+                <input 
+                  id="email" 
+                  type="email" 
+                  placeholder="admin@company.com" 
+                  className="border border-gray-300 hover:border-lilac-mist rounded-lg p-2" 
+                  {...register("email", {required: "البريد الإلكتروني مطلوب"})}
+                />
+              </div>
+              {errors.email && 
+                <div className="mb-3">
+                  <p className="text-red-400">{errors.email.message}</p>
+                </div>
+              }
             </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="password">
-                كلمة المرور
-              </label>
-              <input id="password" type="password"  onChange={e => setPassword(e.target.value)} required
-              className=" border border-gray-300 hover:border-lilac-mist rounded-lg p-2
-              " />
+            <div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="password">
+                  كلمة المرور
+                </label>
+                <input 
+                  id="password" 
+                  type="password"
+                  className=" border border-gray-300 hover:border-lilac-mist rounded-lg p-2"
+                  {...register("password", {
+                    required: "كلمة المرور مطلوبة", 
+                    minLength: {
+                      value: 8,
+                      message: "كلمة المرور يجب ان تكون اكثر من ٨ حروف"
+                    },
+                    maxLength: {
+                      value: 20,
+                      message: "كلمة المرور يجب ان تكون اقل من ٢٠ حرف"
+                    }
+                })} 
+                />
+              </div>
+              {errors.password && 
+                <div className="mb-3">
+                  <p className="text-red-400">{errors.password.message}</p>
+                </div>
+              }
               <div className="
                 text-vivid-amethyst text-lg font-semibold mt-2 text-left cursor-pointer
               ">
                 نسيت كلمة المرور؟
               </div>
             </div>
-            {error && <p style={{ color: "red" }}>{error}</p>}
+
             <div className="flex flex-col gap-6 mt-10">
               <Button
                 type="submit"
@@ -108,6 +141,11 @@ function Login() {
                 icon={ <LogOut size={15} /> }
               />
             </div>
+          {errors.root && (
+            <p className="mt-3 text-red-400">
+              {errors.root.message}
+            </p>
+          )}
           </form>
         </div>
       </section>
